@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>맞춤 주문 가격 계산 시제품 | ARON</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#142d29;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif}main{max-width:960px;margin:auto;padding:40px 24px}header{border-bottom:1px solid #ccd9d5;padding-bottom:18px;margin-bottom:30px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;letter-spacing:.06em}.demo{font-size:13px;color:#43645c}h1{font-size:clamp(28px,4vw,43px);line-height:1.15;margin:0 0 12px;letter-spacing:-.05em}p{margin:0 0 20px;color:#4d6760}.layout{display:grid;grid-template-columns:1.12fr 1fr;gap:20px;align-items:start}.panel{background:white;border:1px solid #d6e2dd;border-radius:18px;padding:26px;box-shadow:0 6px 20px #173c2b08}.label{font-weight:700;display:block;margin-bottom:7px}.field{margin-bottom:23px}textarea{font:inherit;resize:vertical;width:100%;min-height:110px;border:1px solid #b8cbc4;border-radius:10px;padding:12px;color:#142d29;background:#fcfdfd}textarea:focus,input:focus{outline:2px solid #34866d;outline-offset:2px}.counter{display:flex;justify-content:space-between;font-size:14px;color:#59746c}.option{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #e2eae7;padding:12px 0;cursor:pointer}.option input{accent-color:#14644f;width:18px;height:18px;margin-right:10px}.option span:first-child{display:flex;align-items:center}.pricing{background:#143c33;color:#fff;border:none} .pricing p,.pricing .muted{color:#bcd9cd}.preview{padding:24px;border-radius:12px;background:#f4f7f6;color:#143c33;min-height:80px;text-align:center;margin-bottom:24px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:22px;font-weight:700}.line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff22;gap:10px}.total{display:flex;justify-content:space-between;align-items:center;padding-top:22px;font-size:17px}.total strong{font-size:30px;letter-spacing:-.03em;white-space:nowrap}small{display:block;margin-top:15px;font-size:13px}.note{margin-top:22px;font-size:14px;color:#4d6760}.btn{font:inherit;border:0;background:#d7f2b7;color:#163b2e;border-radius:9px;padding:11px 18px;font-weight:700;margin-top:18px;width:100%;cursor:pointer}.btn:hover{background:#c4e99b}.btn:focus-visible{outline:2px solid #fff;outline-offset:4px}@media(max-width:690px){main{padding:24px 15px}.layout{grid-template-columns:1fr}.panel{padding:20px}header{align-items:start}}
+</style>
+</head>
+<body><main><header><div class="brand">ARON · CUSTOM ORDER</div><span class="demo">기능 검토용 시제품</span></header>
+<h1>문구와 옵션으로<br>맞춤 주문 가격 계산</h1><p>구매자가 입력하는 순간 추가 글자와 옵션 금액을 반영합니다.</p>
+<div class="layout"><section class="panel" aria-label="주문 설정">
+<div class="field"><label for="message" class="label">제작 문구</label><textarea id="message" maxlength="100" placeholder="제작할 문구를 입력하세요">우리의 소중한 순간</textarea><div class="counter"><span id="count">0자</span><span>기본 10자 포함 · 추가 1자 500원</span></div></div>
+<div class="field"><span class="label">추가 옵션</span>
+<label class="option"><span><input type="checkbox" value="3000" data-name="고급 포장">고급 포장</span><span>+3,000원</span></label>
+<label class="option"><span><input type="checkbox" value="5000" data-name="양면 제작">양면 제작</span><span>+5,000원</span></label>
+<label class="option"><span><input type="checkbox" value="4000" data-name="추가 장식">추가 장식</span><span>+4,000원</span></label>
+</div><small>시연에 사용한 가격과 옵션은 가상 예시입니다. 실제 운영 규칙에 맞춰 협의 후 설정합니다.</small></section>
+<section class="panel pricing" aria-label="가격 계산 결과">
+<div class="preview" id="preview"></div><p>예상 제작 금액</p>
+<div class="line"><span>기본 가격</span><span>15,000원</span></div><div class="line"><span id="extraLabel">추가 글자</span><span id="extra">0원</span></div><div class="line"><span>추가 옵션</span><span id="options">0원</span></div>
+<div class="total" aria-live="polite"><span>합계</span><strong id="total">15,000원</strong></div><button class="btn" id="reset" type="button">옵션 초기화</button>
+<small class="muted">결제나 주문 전송은 수행하지 않습니다.</small></section></div>
+<p class="note">검토 범위: 가격 계산 로직 및 주문 화면. 실제 관리자, 상품 데이터, 결제, 배송, 스토어 이전은 별도 협의가 필요합니다.</p>
+</main>
+<script>
+const won=n=>n.toLocaleString('ko-KR')+'원';
+function calculate(text,selected){const count=Array.from(text.normalize('NFC').replace(/\s/gu,'')).length;const excess=Math.max(0,count-10);const extra=excess*500;const options=selected.reduce((sum,x)=>sum+x,0);return {count,excess,extra,options,total:15000+extra+options};}
+const message=document.getElementById('message'), checks=Array.from(document.querySelectorAll('input[type=checkbox]'));
+function render(){const r=calculate(message.value,checks.filter(c=>c.checked).map(c=>Number(c.value)));document.getElementById('count').textContent=r.count+'자 (공백 제외)';document.getElementById('preview').textContent=message.value.trim()||'제작 문구 미리보기';document.getElementById('extraLabel').textContent='추가 글자 ('+r.excess+'자)';document.getElementById('extra').textContent=won(r.extra);document.getElementById('options').textContent=won(r.options);document.getElementById('total').textContent=won(r.total);}
+message.addEventListener('input',render);checks.forEach(c=>c.addEventListener('change',render));document.getElementById('reset').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);render()});render();
+</script></body></html>

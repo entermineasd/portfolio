@@ -1,32 +1,63 @@
-#AI 카드 문자 지출 분석기
+# AI Expense Analyzer | 카드 문자 지출 분석기
 
-카드 문자를 붙여넣으면 AI가 자동으로 분류하고 월별/카테고리별 리포트를 생성하는 웹 서비스
+**Structured expense tracking from unstructured Korean card notifications.**
+카드 승인 문자를 입력하면 AI가 가맹점·금액·날짜·카테고리를 추출하고 개인별 지출 내역을 집계하는 Flask 웹 앱입니다.
 
-사용 기술
-- Python, Flask
-- SQLite (Flask-SQLAlchemy)
-- OpenAI API (gpt-4o-mini)
-- HTML/CSS
+## Selected work
 
-주요 기능
-- 회원가입 / 로그인 / 로그아웃
-- 카드 문자 AI 자동 분류 (카테고리, 가게, 금액, 날짜)
-- 유저별 지출 내역 DB 저장
-- 월별 / 카테고리별 리포트 생성
+**[View the complete project portfolio / 전체 프로젝트 보기](PROJECTS.md)** · **[Custom Order interactive demo](demos/custom-order.html)**
 
-실행 방법
-1. 필요한 라이브러리 설치
-pip install flask flask-sqlalchemy openai werkzeug
+## Implemented features
 
-2. OpenAI API 키 환경변수 설정
+- Account registration, sign-in and per-user expense storage
+- Korean card notification parsing with OpenAI structured JSON output
+- Month/category aggregation and expense report dashboard
+- Separate Python script for experimenting with AI parsing and CSV export
+
+## Data flow
+
+```mermaid
+flowchart LR
+  A[Card notification text] --> B[Flask]
+  B --> C[LLM extraction]
+  C --> D[SQLite]
+  D --> E[Expense report]
+```
+
+## Stack
+
+Python · Flask · SQLite · Flask-SQLAlchemy · OpenAI API · HTML/CSS/JavaScript
+
+## Local setup / 로컬 실행
+
+Requires Python 3 and your own OpenAI API key. API usage may incur charges.
+
+```bash
+git clone https://github.com/entermineasd/portfolio.git
+cd portfolio
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 export OPENAI_API_KEY="your-api-key"
+python final_app.py
+```
 
-3. 실행
-python3 final_app.py
+Open the local URL printed by Flask. On a default configuration, use http://127.0.0.1:5000.
 
-4. 브라우저에서 접속
-http://127.0.0.1:5000
+## Source layout
 
-파일 구조
-- final_app.py : 메인 서버 코드 (Flask)
-- test_ai.py : AI API 테스트 코드
+| File | Purpose |
+|---|---|
+| `final_app.py` | Flask application, account flows and report UI |
+| `test_ai.py` | API-backed parsing experiment (not an offline unit test; may incur API charges) |
+| `demos/custom-order.html` | Standalone frontend prototype, no API key required |
+| `tests/custom-order.test.mjs` | Offline unit checks for price calculations |
+| `PROJECTS.md` | Project case-study index |
+
+Run the frontend calculation checks with Node.js: `node --test tests/custom-order.test.mjs`.
+
+## Scope / 운영 범위
+
+This is an independently developed prototype, not an audited production deployment. Use synthetic inputs for evaluation; do not submit real customer data or confidential documents to external AI services without permission. Model output can be inaccurate. Production use requires authorization, input validation, rate limits and security review.
+
+Use a fresh local database for any evaluation. Review authentication and session security before public deployment.
