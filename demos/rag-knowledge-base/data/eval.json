@@ -1,0 +1,42 @@
+[
+  {
+    "question": "백업 실행 시간과 백업 보관 기간은?",
+    "expected": "backup"
+  },
+  {
+    "question": "P1 장애 대응 알림은 몇 분 이내인가요?",
+    "expected": "incident"
+  },
+  {
+    "question": "관리자 권한 승인 조건은?",
+    "expected": "access"
+  },
+  {
+    "question": "API 요청 제한과 HTTP 429 재시도 방법은?",
+    "expected": "api"
+  },
+  {
+    "question": "고객 지원 운영 시간은?",
+    "expected": "support"
+  },
+  {
+    "question": "감사 로그 보관 기간은?",
+    "expected": "audit"
+  },
+  {
+    "question": "Production deployment approval requires what?",
+    "expected": "release"
+  },
+  {
+    "question": "File uploads maximum size?",
+    "expected": "attachment"
+  },
+  {
+    "question": "망고나무를 재배하는 방법은?",
+    "expected": null
+  },
+  {
+    "question": "How far away is Neptune?",
+    "expected": null
+  }
+]

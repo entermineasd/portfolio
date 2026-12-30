@@ -1,0 +1,42 @@
+[
+  {
+    "id": "backup",
+    "title": "백업 및 복구 / Backup and recovery",
+    "text": "백업은 매일 새벽 02:00 UTC에 실행한다. 백업 보관 기간은 30일이다. 데이터 복구 요청은 운영 담당자가 확인하며, 복구 목표 시간(RTO)은 4시간이다. Daily backups run at 02:00 UTC; retention is 30 days."
+  },
+  {
+    "id": "incident",
+    "title": "장애 대응 / Incident response",
+    "text": "서비스 전체 중단은 P1 장애로 분류한다. P1 장애 대응 시 15분 이내에 운영 담당자에게 알리고 30분마다 상황을 갱신한다. Critical service outage: notify the on-call operator within 15 minutes."
+  },
+  {
+    "id": "access",
+    "title": "계정 권한 / Access control",
+    "text": "신규 계정은 기본 읽기 전용 권한을 받는다. 관리자 권한은 팀 리더의 승인과 운영팀 검토가 필요하다. 퇴사자의 계정은 마지막 근무일 당일 비활성화한다. Admin access requires team lead approval and operations review."
+  },
+  {
+    "id": "api",
+    "title": "API 요청 제한 / API limits",
+    "text": "API 요청 제한은 계정당 분당 120회다. 제한을 초과하면 HTTP 429를 반환한다. 클라이언트는 Retry-After 헤더를 확인하고 지수 백오프로 재시도한다. The API rate limit is 120 requests per minute per account."
+  },
+  {
+    "id": "support",
+    "title": "고객 지원 / Support",
+    "text": "고객 지원 운영 시간은 평일 09:00~18:00 KST다. 일반 문의의 최초 응답 목표는 영업일 기준 1일 이내다. Support hours are 09:00–18:00 KST on business days."
+  },
+  {
+    "id": "audit",
+    "title": "감사 로그 / Audit logs",
+    "text": "감사 로그 보관 기간은 90일이다. 관리자 로그인과 권한 변경은 감사 로그에 기록된다. 로그 조회는 승인된 운영 담당자만 할 수 있다. Audit logs are retained for 90 days."
+  },
+  {
+    "id": "release",
+    "title": "배포 승인 / Deployment approval",
+    "text": "프로덕션 배포는 코드 리뷰 1건 승인과 자동 테스트 통과 후 허용한다. 배포 전 롤백 계획을 작성해야 한다. Production deployment requires one approved code review and passing automated tests."
+  },
+  {
+    "id": "attachment",
+    "title": "첨부 파일 / File uploads",
+    "text": "첨부 파일의 최대 크기는 파일당 20 MB이다. 지원 형식은 PDF, TXT, CSV이다. 실행 파일은 허용하지 않는다. File uploads are limited to 20 MB per file; PDF, TXT and CSV are supported."
+  }
+]

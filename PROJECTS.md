@@ -12,6 +12,7 @@ I build AI-assisted workflow prototypes, document processing tools, and web appl
 | [Paper Summarizer](https://github.com/entermineasd/paper-summarizer) | Review academic documents faster | PDF text extraction, arXiv search, bilingual AI analysis | Prototype |
 | [Document Summarizer](https://github.com/entermineasd/summarizer) | Extract essentials from lengthy text | Flask JSON endpoint, structured summary, actions and keywords | Prototype |
 | [Expense Analyzer](https://github.com/entermineasd/portfolio) | Convert card messages to structured reports | User accounts, LLM extraction, category and monthly aggregation | Prototype |
+| [Aron Knowledge Base — RAG](demos/rag-knowledge-base/README.md) | Search internal operational documents with cited answers | LangChain LCEL, native PostgreSQL/pgvector cosine retrieval, FastAPI, optional OpenAI/Ollama adapters | Technical demo: 20 tests passed (including actual pgvector), 10 sample cases passed; live model/PG18 not verified |
 | [Custom Order Price Calculator](demos/custom-order.html) | Quote a configurable product instantly | Responsive HTML/CSS/JS, Unicode-aware character count, itemized pricing | Offline demo |
 
 ## What I can help build
